@@ -1,9 +1,16 @@
-import { updateContactService,getContactsByUserId, getCreateContact , getSpecificContact, deleteContactService} from "../services/contacts.service.js"
+import { updateContactService,getContactsByUserId, getCreateContact , getSpecificContact, deleteContactService, deleteBulkContactsService} from "../services/contacts.service.js"
 
 const getContactsController = async (req, res) => {
     
     const userId = req.user?.id;
     const contacts = await getContactsByUserId(userId)
+
+    if (!contacts) {
+        res.status(404).json({
+            success: false,
+            message: "no contacts found"
+        })
+    }
 
     return res.status(200).json({
         success: true,
@@ -40,6 +47,12 @@ const getSpecificContactController = async (req, res) => {
 
     const contact = await getSpecificContact(specificContact)
 
+    if (!contact) {
+        res.status(404).json({
+            success: false,
+            message: "contact not found"
+        })
+    }
     return res.status(200).json({
         success: true,
         message: "you got the contact successfully",
@@ -89,25 +102,53 @@ const deleteContactController = async (req, res) => {
     const contactId = req.params.contactId
 
 
-    const deletedContact = await deleteContactService({userId, contactId})
+    const deletedContact = await deleteContactService({ userId, contactId })
     if (!deletedContact) {
-    return res.status(404).json({
-        success: false,
-        message: "Contact not found"
-    })
-}    
+        return res.status(404).json({
+            success: false,
+            message: "Contact not found"
+        })
+    }
     return res.status(200).json({
         success: true,
         message: "contact deleted successfully",
         deletedContact
     })
     
-}
+};
 
+const deleteBulkContactsController = async (req, res) => {
+
+    const userId = req.user.id
+    const { contactIds } = req.body
+
+    if (!Array.isArray(contactIds) || contactIds.length === 0) {
+        return res.status(400).json({
+            success: false,
+            message: "Contact IDs must be a non-empty array"
+        })
+    }
+
+    const deletedBulkContacts = await deleteBulkContactsService({
+        userId,
+        contactIds
+    })
+    console.log("Logged-in user ID:", userId)
+console.log("Requested contact IDs:", contactIds)
+console.log("Deleted contacts:", deletedBulkContacts)
+console.log("Deleted count:", deletedBulkContacts.length)
+   return res.status(200).json({
+    success: true,
+    message: "Contacts deleted successfully",
+    deletedCount: deletedBulkContacts.length,
+    deletedContacts: deletedBulkContacts
+})
+}
 export {
     getContactsController
     , createContactController
     , getSpecificContactController
     , updateContactController
-    ,deleteContactController
+    , deleteContactController
+    ,deleteBulkContactsController
 }

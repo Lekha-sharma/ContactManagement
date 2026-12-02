@@ -14,4 +14,5 @@ app.get("/health", (req, res) => { //health check whether api server is running 
 });
 app.use("/api/v1/auth", router)
 app.use("/api/v1/contacts", contactsRouter)
+
 export default app;   

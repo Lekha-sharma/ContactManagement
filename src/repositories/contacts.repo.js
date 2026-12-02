@@ -80,10 +80,25 @@ const deleteContact = async ({ userId, contactId }) => {
 
 }
 
+const deleteBulkContacts = async ({userId,contactIds}) => {
+    
+const deleteBulk =`
+   DELETE FROM contacts
+   WHERE id = ANY($1) AND user_id = $2
+   RETURNING id,name,email,phone
+`
+    const deletedContacts = [contactIds, userId]
+    const result =await pool.query (deleteBulk, deletedContacts)
+    return result.rows
+}
+
+
 
 export {
     findcontactsByUserId, createContact
     , getContactById
     , updateContact
-    ,deleteContact
+    , deleteContact
+    ,deleteBulkContacts
+
 }

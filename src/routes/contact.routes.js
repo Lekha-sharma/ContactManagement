@@ -1,6 +1,15 @@
 import express from "express"
 import { verifyJwt } from "../middleware/auth.middleware.js"
-import { createContactController, deleteContactController, getContactsController, getSpecificContactController, updateContactController } from "../controllers/contact.controllers.js"
+import {
+    deleteBulkContactsController,
+    createContactController,
+    deleteContactController,
+    getContactsController,
+    getSpecificContactController,
+    updateContactController
+
+}
+    from "../controllers/contact.controllers.js"
 
 
 const contactsRouter = express.Router()
@@ -13,5 +22,9 @@ contactsRouter.get("/:contactId", verifyJwt, getSpecificContactController)
 
 contactsRouter.patch("/:contactId", verifyJwt, updateContactController)
 
-contactsRouter.delete("/:contactId",verifyJwt,deleteContactController)
+contactsRouter.delete("/bulk", verifyJwt, deleteBulkContactsController)
+
+contactsRouter.delete("/:contactId", verifyJwt, deleteContactController)
+
+
 export default contactsRouter;
