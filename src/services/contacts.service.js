@@ -21,9 +21,24 @@ const getSpecificContact = async ({contactId, userId }) => {
     return specificContact;
 }
 
-const updateContactService = async ({ name, phone, email, userId, contactId }) => {
-    const updatespecificContact =await updateContact({name,phone,email,userId,contactId})
-     return updatespecificContact
+const updateContactService = async (update) => {
+        const allowedField = ["name", "phone", "email"]
+
+    // Extract only fields that are allowed to update
+    const fields = Object.keys(update).filter(field =>
+        allowedField.includes(field)
+    )
+
+    // Extract corresponding values
+    const values = fields.map(field => update[field])
+
+    const updatedContact = await updateContact({
+        fields,
+        values,
+        userId: update.userId,
+        contactId: update.contactId
+    })
+     return updatedContact
 }
 
 export {

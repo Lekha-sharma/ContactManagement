@@ -43,20 +43,24 @@ const getContactById = async ({ contactId, userId }) => {
 
 };
 
-const updateContact = async ({name,email,phone, userId, contactId }) => {
-    
+const updateContact = async ({ fields, values, userId, contactId }) => {
+
+    const setClause = fields
+        .map((field, index) => `${field} = $${index + 1}`)
+        .join(", ")
+
     const updateQuery = `
-    UPDATE contacts
-    SET name = $1,
-    email = $2,
-    phone = $3
-    WHERE id = $4 AND user_id= $5
-    RETURNING id,name,email,phone,created_at
+        UPDATE contacts
+        SET ${setClause}
+        WHERE id = $${fields.length + 1}
+        AND user_id = $${fields.length + 2}
+        RETURNING id, name, email, phone, created_at
     `
 
-    const updateValues = [name,email,phone,contactId, userId]
+    const updateValues = [...values, contactId, userId]
+
     const result = await pool.query(updateQuery, updateValues)
-    
+
     return result.rows[0]
 }
 export {

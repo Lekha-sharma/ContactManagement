@@ -70,6 +70,12 @@ const updateContactController = async (req, res) => {
     };
     const updatingContact = await updateContactService(update)
 
+    if (!updatingContact) {
+        return res.status(404).json({
+            success: false,
+            message: "contact not found"
+        })
+    }
     return res.status(200).json({
         success: true,
         updatingContact,
