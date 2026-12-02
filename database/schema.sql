@@ -1,0 +1,21 @@
+CREATE TABLE users(
+ id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY ,
+ username VARCHAR(100) NOT NULL,
+ email VARCHAR(255) NOT NULL UNIQUE,
+ password_hash TEXT NOT NULL,
+ created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE contacts(
+ id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY ,
+ user_id INTEGER NOT NULL REFRENCES users(id) ON DELETE CASCADE,
+ name  VARCHAR(100) NOT NULL,
+ email VARCHAR(255),
+ phone VARCHAR(20),
+ created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+SELECT users.username, contacts.name, contacts.phone
+FROM users
+INNER JOIN contacts
+ON users.id = contacts.user_id;
