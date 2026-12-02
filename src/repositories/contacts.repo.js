@@ -63,8 +63,27 @@ const updateContact = async ({ fields, values, userId, contactId }) => {
 
     return result.rows[0]
 }
+
+const deleteContact = async ({ userId, contactId }) => {
+    
+    const deleteQuery = `
+     DELETE FROM contacts
+     WHERE id = $1 AND user_id = $2
+     RETURNING id, name, email, phone;
+
+    `
+    const deletedFields = [contactId,userId]
+
+    const result = await pool.query(deleteQuery, deletedFields)
+    return result.rows[0]
+
+
+}
+
+
 export {
     findcontactsByUserId, createContact
     , getContactById
-    ,updateContact
+    , updateContact
+    ,deleteContact
 }

@@ -1,4 +1,4 @@
-import { findcontactsByUserId , createContact,getContactById, updateContact} from "../repositories/contacts.repo.js";
+import { findcontactsByUserId , createContact,getContactById, updateContact, deleteContact} from "../repositories/contacts.repo.js";
 
 const getContactsByUserId = async (userId) => {
     
@@ -41,9 +41,15 @@ const updateContactService = async (update) => {
      return updatedContact
 }
 
+const deleteContactService = async ({ userId, contactId }) => {
+    const getDeleteContact = await deleteContact({userId, contactId})
+    return getDeleteContact;
+}
+
 export {
     getContactsByUserId,
     getCreateContact,
     getSpecificContact,
-    updateContactService
+    updateContactService,
+    deleteContactService
 }

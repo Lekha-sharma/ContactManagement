@@ -1,4 +1,4 @@
-import { updateContactService,getContactsByUserId, getCreateContact , getSpecificContact} from "../services/contacts.service.js"
+import { updateContactService,getContactsByUserId, getCreateContact , getSpecificContact, deleteContactService} from "../services/contacts.service.js"
 
 const getContactsController = async (req, res) => {
     
@@ -84,10 +84,30 @@ const updateContactController = async (req, res) => {
 
 };
 
+const deleteContactController = async (req, res) => {
+    const userId = req.user.id
+    const contactId = req.params.contactId
+
+
+    const deletedContact = await deleteContactService({userId, contactId})
+    if (!deletedContact) {
+    return res.status(404).json({
+        success: false,
+        message: "Contact not found"
+    })
+}    
+    return res.status(200).json({
+        success: true,
+        message: "contact deleted successfully",
+        deletedContact
+    })
+    
+}
 
 export {
     getContactsController
     , createContactController
     , getSpecificContactController
     , updateContactController
+    ,deleteContactController
 }
