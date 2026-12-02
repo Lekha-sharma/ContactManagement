@@ -1,4 +1,4 @@
-import { updateContactService,getContactsByUserId, getCreateContact , getSpecificContact, deleteContactService, deleteBulkContactsService} from "../services/contacts.service.js"
+import { updateContactService,getContactsByUserId, getCreateContact , getSpecificContact, deleteContactService, deleteBulkContactsService, blockContactService} from "../services/contacts.service.js"
 
 const getContactsController = async (req, res) => {
     
@@ -134,9 +134,10 @@ const deleteBulkContactsController = async (req, res) => {
         contactIds
     })
     console.log("Logged-in user ID:", userId)
-console.log("Requested contact IDs:", contactIds)
-console.log("Deleted contacts:", deletedBulkContacts)
-console.log("Deleted count:", deletedBulkContacts.length)
+    console.log("Requested contact IDs:", contactIds)
+    console.log("Deleted contacts:", deletedBulkContacts)
+    console.log("Deleted count:", deletedBulkContacts.length)
+
    return res.status(200).json({
     success: true,
     message: "Contacts deleted successfully",
@@ -144,11 +145,41 @@ console.log("Deleted count:", deletedBulkContacts.length)
     deletedContacts: deletedBulkContacts
 })
 }
+
+
+const blockContactController = async (req, res) => {
+    const userId = req.user.id
+    const contactId = req.params.contactId
+    const { isBlocked } = req.body
+    if (typeof isBlocked !== "boolean") {
+        return res.status(400).json({
+            success: false,
+            message: "isBoolean should be a boolean value"
+        })
+    }
+
+    const blockedContact = await blockContactService({ userId, contactId, isBlocked })
+       if (!blockedContact) {
+        return res.status(404).json({
+            success: false,
+            message: "Contact not found"
+        })
+    }
+    return res.status(200).json({
+        success: true,
+        message: "contact blocked successfully",
+        blockedContact  
+    });
+
+};
+
+
 export {
     getContactsController
     , createContactController
     , getSpecificContactController
     , updateContactController
     , deleteContactController
-    ,deleteBulkContactsController
+    , deleteBulkContactsController
+    ,blockContactController
 }

@@ -6,7 +6,8 @@ import {
     deleteContactController,
     getContactsController,
     getSpecificContactController,
-    updateContactController
+    updateContactController,
+    blockContactController
 
 }
     from "../controllers/contact.controllers.js"
@@ -26,5 +27,6 @@ contactsRouter.delete("/bulk", verifyJwt, deleteBulkContactsController)
 
 contactsRouter.delete("/:contactId", verifyJwt, deleteContactController)
 
+contactsRouter.patch("/:contactId/block",verifyJwt,blockContactController)
 
 export default contactsRouter;

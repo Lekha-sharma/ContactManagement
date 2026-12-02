@@ -92,6 +92,20 @@ const deleteBulk =`
     return result.rows
 }
 
+const blockContact = async ({ contactId, userId, isBlocked }) => {
+    
+    const blockQuery = `
+      UPDATE contacts
+      SET is_blocked = $1
+      WHERE id = $2 AND user_id = $3
+      RETURNING id,name,email,phone,is_blocked
+    `
+
+    const values = [isBlocked, contactId, userId]
+    const query = await pool.query(blockQuery, values)
+    
+    return query.rows[0]
+}
 
 
 export {
@@ -99,6 +113,7 @@ export {
     , getContactById
     , updateContact
     , deleteContact
-    ,deleteBulkContacts
+    , deleteBulkContacts
+    ,blockContact
 
 }
