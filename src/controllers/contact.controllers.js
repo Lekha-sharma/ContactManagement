@@ -1,5 +1,5 @@
 import { searchContact } from "../repositories/contacts.repo.js";
-import { updateContactService,getContactsByUserId, getCreateContact , getSpecificContact, deleteContactService, deleteBulkContactsService, blockContactService, searchContactService, filterContactService} from "../services/contacts.service.js"
+import { updateContactService,getContactsByUserId, getCreateContact , getSpecificContact, deleteContactService, deleteBulkContactsService, blockContactService, searchContactService, filterContactService, setLimitService} from "../services/contacts.service.js"
 
 const getContactsController = async (req, res) => {
     
@@ -216,6 +216,34 @@ if (isBlocked !== "true" && isBlocked !== "false") {
 
 }
 
+const limitController = async (req, res) => {
+    const userId = req.user.id
+    const pageLimit = Number(req.query.page)
+    const Contactlimit = Number(req.query.limit)
+
+    if (Contactlimit <= 0 ||
+        pageLimit <= 0 ||
+        !Number.isInteger(pageLimit) ||
+        !Number.isInteger(Contactlimit) ||
+        Contactlimit > 100
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Invalid page or limit"
+        })
+    }
+    
+    const offset = (pageLimit - 1) * Contactlimit
+
+    const limitContact = await setLimitService({userId,Contactlimit,offset})
+    return res.status(200).json({
+        success: true,
+        message: "successfully got the page limit",
+        limitContact
+    })
+
+}
+
 export {
     getContactsController
     , createContactController
@@ -225,5 +253,6 @@ export {
     , deleteBulkContactsController
     , blockContactController
     , searchController
-    ,filterController
+    , filterController
+    ,limitController
 }

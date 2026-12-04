@@ -147,6 +147,21 @@ const filterContact = async ({ userId, isBlocked}) => {
 
 };
 
+const setLimitContact = async ({ userId, limit, offset }) => {
+    const limitQuery = `
+    SELECT id, name, email, phone, created_at
+  FROM contacts
+  WHERE user_id = $1
+  ORDER BY id
+  LIMIT $2
+   OFFSET $3;
+    `
+
+    const values = [userId, limit, offset]
+    const result = await pool.query(limitQuery, values)
+    return result.rows
+    
+};
 export {
     findcontactsByUserId, createContact
     , getContactById
@@ -155,6 +170,7 @@ export {
     , deleteBulkContacts
     , blockContact
     , searchContact
-    ,filterContact
+    , filterContact
+    ,setLimitContact
 
 }

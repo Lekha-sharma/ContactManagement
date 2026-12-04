@@ -1,4 +1,4 @@
-import { findcontactsByUserId , createContact,getContactById, updateContact, deleteContact, deleteBulkContacts, blockContact, searchContact, filterContact} from "../repositories/contacts.repo.js";
+import { findcontactsByUserId , createContact,getContactById, updateContact, deleteContact, deleteBulkContacts, blockContact, searchContact, filterContact, setLimitContact} from "../repositories/contacts.repo.js";
 
 const getContactsByUserId = async (userId) => {
     
@@ -67,6 +67,12 @@ const filterContactService = async ({ isBlocked, userId }) => {
     return filter;
 
 }
+
+const setLimitService = async ({ userId, limit, offset }) => {
+    const Contactlimit = await setLimitContact({ userId, limit, offset })
+    return Contactlimit;
+}
+
 export {
     getContactsByUserId,
     getCreateContact,
@@ -76,5 +82,6 @@ export {
     deleteBulkContactsService,
     blockContactService,
     searchContactService,
-    filterContactService
+    filterContactService,
+    setLimitService
 }

@@ -9,7 +9,8 @@ import {
     updateContactController,
     blockContactController,
     searchController,
-    filterController
+    filterController,
+    limitController
 
 }
     from "../controllers/contact.controllers.js"
@@ -25,6 +26,7 @@ contactsRouter.get("/search", verifyJwt, searchController)
     
 contactsRouter.get("/filter", verifyJwt, filterController)
 
+contactsRouter.get("/limitedList",verifyJwt,limitController)
     contactsRouter.get("/:contactId", verifyJwt, getSpecificContactController)
 
     contactsRouter.patch("/:contactId", verifyJwt, updateContactController)
