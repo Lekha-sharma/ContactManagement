@@ -8,7 +8,8 @@ import {
     getSpecificContactController,
     updateContactController,
     blockContactController,
-    searchController
+    searchController,
+    filterController
 
 }
     from "../controllers/contact.controllers.js"
@@ -20,7 +21,9 @@ import {
 
     contactsRouter.post("/createContact", verifyJwt, createContactController)
 
-    contactsRouter.get("/search", verifyJwt, searchController)
+contactsRouter.get("/search", verifyJwt, searchController)
+    
+contactsRouter.get("/filter", verifyJwt, filterController)
 
     contactsRouter.get("/:contactId", verifyJwt, getSpecificContactController)
 

@@ -1,5 +1,5 @@
 import { searchContact } from "../repositories/contacts.repo.js";
-import { updateContactService,getContactsByUserId, getCreateContact , getSpecificContact, deleteContactService, deleteBulkContactsService, blockContactService, searchContactService} from "../services/contacts.service.js"
+import { updateContactService,getContactsByUserId, getCreateContact , getSpecificContact, deleteContactService, deleteBulkContactsService, blockContactService, searchContactService, filterContactService} from "../services/contacts.service.js"
 
 const getContactsController = async (req, res) => {
     
@@ -35,7 +35,6 @@ const createContactController = async (req, res) => {
         createContact
     })
 };
-
 
 const getSpecificContactController = async (req, res) => {
     const contactId = req.params.contactId
@@ -148,7 +147,6 @@ const deleteBulkContactsController = async (req, res) => {
 })
 }
 
-
 const blockContactController = async (req, res) => {
     const userId = req.user.id
     const contactId = req.params.contactId
@@ -196,6 +194,28 @@ const searchController = async (req, res) => {
     });
 };
 
+const filterController = async (req, res) => {
+    const userId = req.user.id
+    const isBlocked = req.query.isBlocked
+if (isBlocked !== "true" && isBlocked !== "false") {
+    return res.status(400).json({
+        success: false,
+        message: "isBlocked must be true or false"
+    })
+    }
+    const blockedStatus = isBlocked === "true"
+    const filteredContact = await filterContactService({ isBlocked: blockedStatus, userId })
+    
+    return res.status(200).json({
+        success: true,
+        message: "contacts filtered successfully",
+        filteredContact
+    });
+
+
+
+}
+
 export {
     getContactsController
     , createContactController
@@ -204,5 +224,6 @@ export {
     , deleteContactController
     , deleteBulkContactsController
     , blockContactController
-    ,searchController
+    , searchController
+    ,filterController
 }

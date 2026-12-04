@@ -134,6 +134,18 @@ const searchContact = async ({  userId, searchTerm }) => {
     
 }
 
+const filterContact = async ({ userId, isBlocked}) => {
+    const filterQuery = `
+     SELECT id, name, email, phone, is_blocked
+    FROM contacts
+    WHERE is_blocked = $1
+    AND user_id = $2;`
+    
+    const values = [isBlocked, userId]
+    const result = await pool.query(filterQuery, values)
+    return result.rows;
+
+};
 
 export {
     findcontactsByUserId, createContact
@@ -142,6 +154,7 @@ export {
     , deleteContact
     , deleteBulkContacts
     , blockContact
-    ,searchContact
+    , searchContact
+    ,filterContact
 
 }
