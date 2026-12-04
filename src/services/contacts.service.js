@@ -68,8 +68,8 @@ const filterContactService = async ({ isBlocked, userId }) => {
 
 }
 
-const setLimitService = async ({ userId, limit, offset }) => {
-    const Contactlimit = await setLimitContact({ userId, limit, offset })
+const setLimitService = async ({ userId, limit, offset ,sortBy, orderBy}) => {
+    const Contactlimit = await setLimitContact({ userId, limit, offset,sortBy, orderBy })
     return Contactlimit;
 }
 

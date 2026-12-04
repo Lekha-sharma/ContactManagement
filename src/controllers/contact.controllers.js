@@ -221,6 +221,9 @@ const limitController = async (req, res) => {
     const pageLimit = Number(req.query.page)
     const Contactlimit = Number(req.query.limit)
 
+
+    const sortBy = req.query.sortBy || "created_at"
+    const orderBy = (req.query.orderBy ||"DESC").toUpperCase()
     if (Contactlimit <= 0 ||
         pageLimit <= 0 ||
         !Number.isInteger(pageLimit) ||
@@ -232,10 +235,28 @@ const limitController = async (req, res) => {
             message: "Invalid page or limit"
         })
     }
+
+    const allowedColumns = ["name", "email", "created_at"]
+    const allowedOrders = ["ASC", "DESC"]
+    
+    if (!allowedColumns.includes(sortBy) ||
+         !allowedOrders.includes(orderBy)
+    ) {
+          return res.status(400).json({
+            success: false,
+            message: "Invalid sorting column or order"
+        })
+}
     
     const offset = (pageLimit - 1) * Contactlimit
 
-    const limitContact = await setLimitService({userId,Contactlimit,offset})
+    const limitContact = await setLimitService({
+        userId,
+        limit: Contactlimit,
+        offset,
+        sortBy,
+        orderBy
+    })
     return res.status(200).json({
         success: true,
         message: "successfully got the page limit",

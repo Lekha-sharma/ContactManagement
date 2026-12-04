@@ -147,15 +147,15 @@ const filterContact = async ({ userId, isBlocked}) => {
 
 };
 
-const setLimitContact = async ({ userId, limit, offset }) => {
+const setLimitContact = async ({ userId, limit, offset , sortBy, orderBy }) => {
     const limitQuery = `
     SELECT id, name, email, phone, created_at
   FROM contacts
   WHERE user_id = $1
-  ORDER BY id
+  ORDER BY ${sortBy} ${orderBy} ,id ASC 
   LIMIT $2
    OFFSET $3;
-    `
+    `   
 
     const values = [userId, limit, offset]
     const result = await pool.query(limitQuery, values)
