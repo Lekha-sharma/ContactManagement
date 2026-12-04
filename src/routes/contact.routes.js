@@ -22,11 +22,12 @@ import {
 
     contactsRouter.post("/createContact", verifyJwt, createContactController)
 
-contactsRouter.get("/search", verifyJwt, searchController)
+    contactsRouter.get("/search", verifyJwt, searchController)
     
-contactsRouter.get("/filter", verifyJwt, filterController)
+    contactsRouter.get("/filter", verifyJwt, filterController)
 
-contactsRouter.get("/limitedList",verifyJwt,limitController)
+    contactsRouter.get("/limitedList", verifyJwt, limitController)
+
     contactsRouter.get("/:contactId", verifyJwt, getSpecificContactController)
 
     contactsRouter.patch("/:contactId", verifyJwt, updateContactController)
