@@ -1,4 +1,5 @@
-import { updateContactService,getContactsByUserId, getCreateContact , getSpecificContact, deleteContactService, deleteBulkContactsService, blockContactService} from "../services/contacts.service.js"
+import { searchContact } from "../repositories/contacts.repo.js";
+import { updateContactService,getContactsByUserId, getCreateContact , getSpecificContact, deleteContactService, deleteBulkContactsService, blockContactService, searchContactService} from "../services/contacts.service.js"
 
 const getContactsController = async (req, res) => {
     
@@ -61,6 +62,7 @@ const getSpecificContactController = async (req, res) => {
 };
 
 const updateContactController = async (req, res) => {
+    
     const fields = Object.keys(req.body)
    
     const userId = req.user.id
@@ -173,6 +175,26 @@ const blockContactController = async (req, res) => {
 
 };
 
+const searchController = async (req, res) => {
+    const userId = req.user.id
+    const searchTerm = req.query.query
+
+    if (typeof searchTerm !== "string" || searchTerm.trim() === "") {
+    return res.status(400).json({
+        success: false,
+        message: "Search term is required"
+    })
+}
+    const searchedContact = await searchContactService({ searchTerm, userId })
+
+   
+    
+    return res.status(200).json({
+        success: true,
+        message: "contact found successfully",
+        searchedContact
+    });
+};
 
 export {
     getContactsController
@@ -181,5 +203,6 @@ export {
     , updateContactController
     , deleteContactController
     , deleteBulkContactsController
-    ,blockContactController
+    , blockContactController
+    ,searchController
 }

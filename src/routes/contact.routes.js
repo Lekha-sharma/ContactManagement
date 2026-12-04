@@ -7,26 +7,30 @@ import {
     getContactsController,
     getSpecificContactController,
     updateContactController,
-    blockContactController
+    blockContactController,
+    searchController
 
 }
     from "../controllers/contact.controllers.js"
 
 
-const contactsRouter = express.Router()
+    const contactsRouter = express.Router()
 
-contactsRouter.get("/contactsList", verifyJwt, getContactsController)
+    contactsRouter.get("/contactsList", verifyJwt, getContactsController)
 
-contactsRouter.post("/createContact", verifyJwt, createContactController)
+    contactsRouter.post("/createContact", verifyJwt, createContactController)
 
-contactsRouter.get("/:contactId", verifyJwt, getSpecificContactController)
+    contactsRouter.get("/search", verifyJwt, searchController)
 
-contactsRouter.patch("/:contactId", verifyJwt, updateContactController)
+    contactsRouter.get("/:contactId", verifyJwt, getSpecificContactController)
 
-contactsRouter.delete("/bulk", verifyJwt, deleteBulkContactsController)
+    contactsRouter.patch("/:contactId", verifyJwt, updateContactController)
 
-contactsRouter.delete("/:contactId", verifyJwt, deleteContactController)
+    contactsRouter.delete("/bulk", verifyJwt, deleteBulkContactsController)
 
-contactsRouter.patch("/:contactId/block",verifyJwt,blockContactController)
+
+    contactsRouter.delete("/:contactId", verifyJwt, deleteContactController)
+
+    contactsRouter.patch("/:contactId/block",verifyJwt,blockContactController)
 
 export default contactsRouter;

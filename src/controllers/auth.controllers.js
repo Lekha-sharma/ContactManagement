@@ -1,6 +1,5 @@
 import { loginUser, registerUser } from "../services/auth.service.js";
-import { verifyJwt } from "../middleware/auth.middleware.js";
-import { findUserByEmail } from "../repositories/auth.repo.js";
+
 const registerUserController = async (req, res) => {
     const { username, email, password } = req.body
     

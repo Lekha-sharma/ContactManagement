@@ -107,6 +107,33 @@ const blockContact = async ({ contactId, userId, isBlocked }) => {
     return query.rows[0]
 }
 
+const searchContact = async ({  userId, searchTerm }) => {
+    
+    const searchQuery = `
+       SELECT id,name,phone
+       FROM contacts
+       WHERE (  
+            name ILIKE $1
+            OR email ILIKE $1
+            OR phone ILIKE $1
+        )
+         AND user_id = $2
+       `
+    const searchedValues = [`%${searchTerm}%`, userId]
+    
+
+    console.log("Search term:", searchTerm)
+    console.log("User ID:", userId)
+    console.log("SQL values:", searchedValues)
+    
+    const query = await pool.query(searchQuery, searchedValues)
+    
+    console.log("Search results:", query.rows)
+
+    return query.rows
+    
+}
+
 
 export {
     findcontactsByUserId, createContact
@@ -114,6 +141,7 @@ export {
     , updateContact
     , deleteContact
     , deleteBulkContacts
-    ,blockContact
+    , blockContact
+    ,searchContact
 
 }

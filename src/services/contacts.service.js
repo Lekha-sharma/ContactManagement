@@ -1,4 +1,4 @@
-import { findcontactsByUserId , createContact,getContactById, updateContact, deleteContact, deleteBulkContacts, blockContact} from "../repositories/contacts.repo.js";
+import { findcontactsByUserId , createContact,getContactById, updateContact, deleteContact, deleteBulkContacts, blockContact, searchContact} from "../repositories/contacts.repo.js";
 
 const getContactsByUserId = async (userId) => {
     
@@ -55,6 +55,11 @@ const blockContactService = async ({ contactId, userId, isBlocked }) => {
     const block = await blockContact({ contactId, userId, isBlocked })
     return block;
 }
+
+const searchContactService = async ({ userId, searchTerm }) => {
+    const search = await searchContact({ userId, searchTerm })
+    return search;
+}
 export {
     getContactsByUserId,
     getCreateContact,
@@ -62,5 +67,6 @@ export {
     updateContactService,
     deleteContactService,
     deleteBulkContactsService,
-    blockContactService
+    blockContactService,
+    searchContactService
 }
